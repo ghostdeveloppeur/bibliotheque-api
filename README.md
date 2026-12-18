@@ -2,20 +2,22 @@
 
 Projet fil rouge du plan de formation avant le stage : gestion d'une bibliothèque (livres, membres, emprunts).
 
-**État actuel : phase 1 terminée (Java pur, sans Spring).** La suite arrive phase par phase : API REST (Spring Boot), base de données, front, CI/CD, Docker, Kubernetes, Kafka.
+**État actuel : socle Spring Boot 4.2.0 en place, avec la logique métier et les dépôts en mémoire.** Les contrôleurs REST ne sont pas encore exposés ; la suite arrive phase par phase : API REST, base de données, front, CI/CD, Docker, Kubernetes, Kafka.
 
 ## Prérequis
 
-- Java 17 ou plus
-- Maven 3.8 ou plus
+- Java 23
 
 ## Lancer
 
 ```bash
-mvn test                      # lance les 47 tests JUnit
-mvn compile                   # compile le projet
-java -cp target/classes Demonstration   # joue un petit scénario en console
+./mvnw test                   # lance les 47 tests JUnit
+./mvnw compile                # compile le projet
+./mvnw spring-boot:run        # démarre le contexte Spring Boot
+java -cp target/classes Demonstration   # joue le scénario console
 ```
+
+Sous Windows, remplacez `./mvnw` par `mvnw.cmd`. La commande `spring-boot:run` démarre actuellement l'application Spring Boot sans endpoint HTTP. Pour voir la logique métier en action, lancez `Demonstration` après `compile`.
 
 ## Organisation du code
 
@@ -25,6 +27,8 @@ java -cp target/classes Demonstration   # joue un petit scénario en console
 | `exception` | Les erreurs métier, toutes filles de `BibliothequeException` |
 | `depot` | L'interface `Depot<T>` et son implémentation en mémoire |
 | `service` | `Bibliotheque` : applique les règles métier |
+| `configuration` | Déclare les trois dépôts en mémoire comme beans Spring |
+| Racine `com.monprojet.bibliotheque` | Point d'entrée `BibliothequeApplication` |
 
 ## Règles métier et où elles sont garanties
 
@@ -49,3 +53,4 @@ java -cp target/classes Demonstration   # joue un petit scénario en console
 - **Vérifier d'abord, modifier ensuite** dans `emprunter` : une erreur ne laisse jamais une opération à moitié faite.
 - **Exceptions non vérifiées** avec une classe mère commune : l'API REST pourra les traduire en codes HTTP à un seul endroit.
 - **Interface `Depot<T>`** : la logique métier ne dépend pas du stockage ; Spring Data JPA remplacera l'implémentation en mémoire.
+- **Beans Spring pour les dépôts** : `ConfigurationDepots` fournit les dépôts en mémoire au service `Bibliotheque`.

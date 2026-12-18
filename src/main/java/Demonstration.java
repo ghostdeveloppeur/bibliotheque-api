@@ -1,9 +1,9 @@
-import depot.DepotEnMemoire;
-import domaine.Emprunt;
-import domaine.Livre;
-import domaine.Membre;
-import exception.BibliothequeException;
-import service.Bibliotheque;
+import com.monprojet.bibliotheque.depot.DepotEnMemoire;
+import com.monprojet.bibliotheque.domaine.Emprunt;
+import com.monprojet.bibliotheque.domaine.Livre;
+import com.monprojet.bibliotheque.domaine.Membre;
+import com.monprojet.bibliotheque.exception.BibliothequeException;
+import com.monprojet.bibliotheque.service.Bibliotheque;
 
 import java.time.LocalDate;
 
