@@ -17,4 +17,7 @@ D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\exce
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\exception\LivreIntrouvableException.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\exception\MembreIntrouvableException.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\service\Bibliotheque.java
+D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\LivreRequest.java
+D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\LivreResponse.java
+D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\LivreController.java
 D:\CodingProjects\bibilotheque-api\src\main\java\Demonstration.java

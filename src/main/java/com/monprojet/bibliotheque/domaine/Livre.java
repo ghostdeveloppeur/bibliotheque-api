@@ -10,6 +10,7 @@ public class Livre implements AvecIdentifiant {
     private final String isbn;
     private final int exemplairesTotal;
     private int exemplairesDisponibles;
+    private String couvertureUrl;
 
     public Livre(String titre, String auteur, String isbn, int exemplairesTotal) {
         this.titre = Verifications.exigerNonVide(titre, "titre");
@@ -71,6 +72,9 @@ public class Livre implements AvecIdentifiant {
         return isbn;
     }
 
+    public String getCouvertureUrl() {
+        return null;
+    }
 
     public int getExemplairesTotal() {
         return exemplairesTotal;
