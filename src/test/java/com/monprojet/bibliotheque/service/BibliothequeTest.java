@@ -24,13 +24,18 @@ public class BibliothequeTest {
 
     private Bibliotheque bibliotheque;
     private Membre lamine;
+    private Membre moussa;
     private Livre petitPrince;
+    private Livre dune;
 
     @BeforeEach
     void preparer() {
         bibliotheque = new Bibliotheque(new DepotEnMemoire<Livre>(), new DepotEnMemoire<Membre>(), new DepotEnMemoire<Emprunt>());
         lamine = bibliotheque.inscrireMembre("Lamine", "lamine@example.com", LocalDate.now());
+        moussa = bibliotheque.inscrireMembre("Moussa", "moussa@example.com", LocalDate.now());
         petitPrince = bibliotheque.ajouterLivre("Le Petit Prince", "Antoine de Saint-Exupéry", "9782070612758", 1);
+        dune = bibliotheque.ajouterLivre("Dune", "Frank Herbert", "9782266320481", 3);
+
     }
 
     /**
@@ -48,14 +53,14 @@ public class BibliothequeTest {
     void ajouterUnLivreAvecUnIsbnDejaPresentEstRefuse() {
         assertThrows(DoublonException.class,
                 () -> bibliotheque.ajouterLivre("Autre titre", "Autre auteur", "9782070612758", 3));
-        assertEquals(1, bibliotheque.listerLivres().size());
+        assertEquals(2, bibliotheque.listerLivres().size());
     }
 
     @Test
     void inscrireUnMembreAvecUnEmailDejaPresentEstRefuse() {
         assertThrows(DoublonException.class,
                 () -> bibliotheque.inscrireMembre("Autre nom", "LAMINE@example.com"));
-        assertEquals(1, bibliotheque.listerMembres().size());
+        assertEquals(2, bibliotheque.listerMembres().size());
     }
 
     @Test
@@ -201,4 +206,18 @@ public class BibliothequeTest {
     void historiqueDUnMembreInconnuLeveMembreIntrouvableException() {
         assertThrows(MembreIntrouvableException.class, () -> bibliotheque.historiqueDuMembre(999L));
     }
+
+    @Test
+    void listerEmpruntsDoitRetournerTousLesEmpruntsDuDepot() {
+        // Arrange
+        Emprunt emprunt1 = bibliotheque.emprunter(lamine.getId(), petitPrince.getId(), AUJOURDHUI);
+        Emprunt emprunt2 = bibliotheque.emprunter(moussa.getId(), dune.getId(), AUJOURDHUI);
+
+        // Act
+        List<Emprunt> resultat = bibliotheque.listerEmprunts();
+
+        // Assert
+        assertEquals(2, resultat.size());
+    }
+
 }

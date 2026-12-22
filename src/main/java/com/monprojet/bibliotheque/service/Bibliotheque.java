@@ -125,5 +125,8 @@ public class Bibliotheque {
         return depotEmprunts.listerTous().stream().filter(e -> e.getMembre().getId().equals(idMembre)).toList();
     }
 
-
+    /** Tous les emprunts */
+    public List<Emprunt> listerEmprunts() {
+        return depotEmprunts.listerTous();
+    }
 }

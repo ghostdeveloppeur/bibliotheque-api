@@ -2,7 +2,7 @@
 
 Projet fil rouge du plan de formation avant le stage : gestion d'une bibliothèque (livres, membres, emprunts).
 
-**État actuel : socle Spring Boot 4.2.0 en place, avec la logique métier et les dépôts en mémoire.** Les contrôleurs REST ne sont pas encore exposés ; la suite arrive phase par phase : API REST, base de données, front, CI/CD, Docker, Kubernetes, Kafka.
+**État actuel : socle Spring Boot 4.2.1 en place, avec la logique métier et les dépôts en mémoire.** Les contrôleurs REST ne sont pas encore exposés ; la suite arrive phase par phase : API REST, base de données, front, CI/CD, Docker, Kubernetes, Kafka.
 
 ## Prérequis
 
