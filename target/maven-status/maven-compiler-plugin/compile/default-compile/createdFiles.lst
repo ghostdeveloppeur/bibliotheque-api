@@ -3,6 +3,7 @@ com\monprojet\bibliotheque\configuration\ConfigurationDepots.class
 Demonstration.class
 com\monprojet\bibliotheque\domaine\Livre.class
 com\monprojet\bibliotheque\BibliothequeApplication.class
+com\monprojet\bibliotheque\web\dto\ErreurResponse.class
 com\monprojet\bibliotheque\exception\LivreIndisponibleException.class
 com\monprojet\bibliotheque\exception\MembreIntrouvableException.class
 com\monprojet\bibliotheque\exception\BibliothequeException.class
@@ -22,6 +23,7 @@ com\monprojet\bibliotheque\domaine\Verifications.class
 com\monprojet\bibliotheque\web\MembreController.class
 com\monprojet\bibliotheque\service\Bibliotheque.class
 com\monprojet\bibliotheque\exception\EmpruntIntrouvableException.class
+com\monprojet\bibliotheque\web\GestionnaireErreurs.class
 com\monprojet\bibliotheque\web\LivreController.class
 com\monprojet\bibliotheque\depot\DepotEnMemoire.class
 com\monprojet\bibliotheque\web\EmpruntController.class

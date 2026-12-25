@@ -19,11 +19,13 @@ D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\exce
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\service\Bibliotheque.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\EmpruntRequest.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\EmpruntResponse.java
+D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\ErreurResponse.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\LivreRequest.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\LivreResponse.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\MembreRequest.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\dto\MembreResponse.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\EmpruntController.java
+D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\GestionnaireErreurs.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\LivreController.java
 D:\CodingProjects\bibilotheque-api\src\main\java\com\monprojet\bibliotheque\web\MembreController.java
 D:\CodingProjects\bibilotheque-api\src\main\java\Demonstration.java

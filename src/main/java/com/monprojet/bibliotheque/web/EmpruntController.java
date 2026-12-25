@@ -1,11 +1,14 @@
 package com.monprojet.bibliotheque.web;
 
+import com.monprojet.bibliotheque.domaine.Emprunt;
 import com.monprojet.bibliotheque.service.Bibliotheque;
+import com.monprojet.bibliotheque.web.dto.EmpruntRequest;
 import com.monprojet.bibliotheque.web.dto.EmpruntResponse;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -25,5 +28,31 @@ public class EmpruntController {
         return bibliotheque.listerEmprunts().stream()
                 .map(emprunt -> EmpruntResponse.de(emprunt, aujourdhui))
                 .toList();
+    }
+
+    @PostMapping
+    public ResponseEntity<EmpruntResponse> creerEmprunt(@RequestBody EmpruntRequest request) {
+        LocalDate aujourdhui = LocalDate.now();
+        Emprunt emprunt = bibliotheque.emprunter(
+                request.idMembre(),
+                request.idLivre(),
+                aujourdhui
+        );
+        EmpruntResponse response = EmpruntResponse.de(emprunt, aujourdhui);
+
+        URI location = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(emprunt.getId())
+                .toUri();
+
+        return ResponseEntity.created(location).body(response);
+    }
+
+    @PostMapping("/{id}/retour")
+    public EmpruntResponse rendreEmprunt(@PathVariable Long id) {
+        LocalDate aujourdhui = LocalDate.now();
+        Emprunt emprunt = bibliotheque.rendre(id, aujourdhui);
+        return EmpruntResponse.de(emprunt, aujourdhui);
     }
 }

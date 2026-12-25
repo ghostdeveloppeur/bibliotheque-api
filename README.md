@@ -2,7 +2,7 @@
 
 Projet fil rouge du plan de formation avant le stage : gestion d'une bibliothèque (livres, membres, emprunts).
 
-**État actuel : socle Spring Boot 4.2.1 en place, avec la logique métier et les dépôts en mémoire.** Les contrôleurs REST ne sont pas encore exposés ; la suite arrive phase par phase : API REST, base de données, front, CI/CD, Docker, Kubernetes, Kafka.
+**État actuel : socle Spring Boot 4.2.1 en place, avec la logique métier, les dépôts en mémoire et les contrôleurs REST.** La suite arrive phase par phase : base de données, front, CI/CD, Docker, Kubernetes, Kafka.
 
 ## Prérequis
 
@@ -17,7 +17,28 @@ Projet fil rouge du plan de formation avant le stage : gestion d'une bibliothèq
 java -cp target/classes Demonstration   # joue le scénario console
 ```
 
-Sous Windows, remplacez `./mvnw` par `mvnw.cmd`. La commande `spring-boot:run` démarre actuellement l'application Spring Boot sans endpoint HTTP. Pour voir la logique métier en action, lancez `Demonstration` après `compile`.
+Pour voir la logique métier en action sans l'API, lancez `Demonstration` après `compile`.
+
+## Lancer l'API
+
+```bash
+mvn spring-boot:run
+```
+
+L'application démarre sur `http://localhost:8080`.
+
+| Route | Méthode | Réponse |
+|---|---|---|
+| `/livres` | GET | `200` |
+| `/livres/{id}` | GET | `200`, `404` |
+| `/livres` | POST | `201`, `400`, `409` |
+| `/membres` | GET | `200` |
+| `/membres/{id}` | GET | `200`, `404` |
+| `/membres/{id}/emprunts` | GET | `200`, `404` |
+| `/membres` | POST | `201`, `400`, `409` |
+| `/emprunts` | GET | `200` |
+| `/emprunts` | POST | `201`, `400`, `404`, `409` |
+| `/emprunts/{id}/retour` | POST | `200`, `404`, `409` |
 
 ## Organisation du code
 

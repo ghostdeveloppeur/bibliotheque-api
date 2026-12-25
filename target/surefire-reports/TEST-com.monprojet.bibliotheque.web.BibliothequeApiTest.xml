@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="10.862" tests="7" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="23"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="D:\CodingProjects\bibilotheque-api\target\test-classes;D:\CodingProjects\bibilotheque-api\target\classes;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc\4.2.0\spring-boot-starter-webmvc-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter\4.2.0\spring-boot-starter-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.2.0\spring-boot-starter-logging-4.2.0.jar;C:\Users\PC\.m2\repository\ch\qos\logback\logback-classic\1.6.6\logback-classic-1.6.6.jar;C:\Users\PC\.m2\repository\ch\qos\logback\logback-core\1.6.6\logback-core-1.6.6.jar;C:\Users\PC\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.26.1\log4j-to-slf4j-2.26.1.jar;C:\Users\PC\.m2\repository\org\apache\logging\log4j\log4j-api\2.26.1\log4j-api-2.26.1.jar;C:\Users\PC\.m2\repository\org\slf4j\jul-to-slf4j\2.0.20\jul-to-slf4j-2.0.20.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.2.0\spring-boot-autoconfigure-4.2.0.jar;C:\Users\PC\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\PC\.m2\repository\org\yaml\snakeyaml\2.7\snakeyaml-2.7.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.2.0\spring-boot-starter-jackson-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-jackson\4.2.0\spring-boot-jackson-4.2.0.jar;C:\Users\PC\.m2\repository\tools\jackson\core\jackson-databind\3.1.10\jackson-databind-3.1.10.jar;C:\Users\PC\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\PC\.m2\repository\tools\jackson\core\jackson-core\3.1.10\jackson-core-3.1.10.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.2.0\spring-boot-starter-tomcat-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.2.0\spring-boot-starter-tomcat-runtime-4.2.0.jar;C:\Users\PC\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.30\tomcat-embed-core-11.0.30.jar;C:\Users\PC\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\11.0.30\tomcat-embed-el-11.0.30.jar;C:\Users\PC\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\11.0.30\tomcat-embed-websocket-11.0.30.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.2.0\spring-boot-tomcat-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.2.0\spring-boot-http-converter-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot\4.2.0\spring-boot-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-context\7.1.0\spring-context-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-web\7.1.0\spring-web-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-beans\7.1.0\spring-beans-7.1.0.jar;C:\Users\PC\.m2\repository\io\micrometer\micrometer-observation\1.18.0\micrometer-observation-1.18.0.jar;C:\Users\PC\.m2\repository\io\micrometer\micrometer-commons\1.18.0\micrometer-commons-1.18.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-webmvc\4.2.0\spring-boot-webmvc-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-servlet\4.2.0\spring-boot-servlet-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-webmvc\7.1.0\spring-webmvc-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-aop\7.1.0\spring-aop-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-expression\7.1.0\spring-expression-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc-test\4.2.0\spring-boot-starter-webmvc-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-jackson-test\4.2.0\spring-boot-starter-jackson-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-webmvc-test\4.2.0\spring-boot-webmvc-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-web-server\4.2.0\spring-boot-web-server-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.2.0\spring-boot-resttestclient-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.2.0\spring-boot-starter-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-test\4.2.0\spring-boot-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.2.0\spring-boot-test-autoconfigure-4.2.0.jar;C:\Users\PC\.m2\repository\com\jayway\jsonpath\json-path\3.0.0\json-path-3.0.0.jar;C:\Users\PC\.m2\repository\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar;C:\Users\PC\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\Users\PC\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\PC\.m2\repository\net\minidev\json-smart\2.6.1\json-smart-2.6.1.jar;C:\Users\PC\.m2\repository\net\minidev\accessors-smart\2.6.1\accessors-smart-2.6.1.jar;C:\Users\PC\.m2\repository\org\ow2\asm\asm\9.11.1\asm-9.11.1.jar;C:\Users\PC\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\PC\.m2\repository\net\bytebuddy\byte-buddy\1.18.17\byte-buddy-1.18.17.jar;C:\Users\PC\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\PC\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter\6.1.3\junit-jupiter-6.1.3.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.1.3\junit-jupiter-api-6.1.3.jar;C:\Users\PC\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\PC\.m2\repository\org\junit\platform\junit-platform-commons\6.1.3\junit-platform-commons-6.1.3.jar;C:\Users\PC\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.1.3\junit-jupiter-params-6.1.3.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.1.3\junit-jupiter-engine-6.1.3.jar;C:\Users\PC\.m2\repository\org\junit\platform\junit-platform-engine\6.1.3\junit-platform-engine-6.1.3.jar;C:\Users\PC\.m2\repository\org\mockito\mockito-core\5.24.0\mockito-core-5.24.0.jar;C:\Users\PC\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar;C:\Users\PC\.m2\repository\org\objenesis\objenesis\3.6\objenesis-3.6.jar;C:\Users\PC\.m2\repository\org\mockito\mockito-junit-jupiter\5.24.0\mockito-junit-jupiter-5.24.0.jar;C:\Users\PC\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\PC\.m2\repository\org\springframework\spring-core\7.1.0\spring-core-7.1.0.jar;C:\Users\PC\.m2\repository\commons-logging\commons-logging\1.4.0\commons-logging-1.4.0.jar;C:\Users\PC\.m2\repository\org\jspecify\jspecify\1.0.1\jspecify-1.0.1.jar;C:\Users\PC\.m2\repository\org\springframework\spring-test\7.1.0\spring-test-7.1.0.jar;C:\Users\PC\.m2\repository\org\xmlunit\xmlunit-core\2.14.0\xmlunit-core-2.14.0.jar;C:\Users\PC\.m2\repository\org\json\json\20240303\json-20240303.jar"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Europe/Paris"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="23"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="FR"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-23\bin"/>
+    <property name="sun.java.command" value="C:\Users\PC\AppData\Local\Temp\surefire3054343961947193649\surefirebooter-20261226004607864_3.jar C:\Users\PC\AppData\Local\Temp\surefire3054343961947193649 2026-12-26T00-46-07_294-jvmRun1 surefire-20261226004607864_1tmp surefire_0-20261226004607864_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="D:\CodingProjects\bibilotheque-api\target\test-classes;D:\CodingProjects\bibilotheque-api\target\classes;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc\4.2.0\spring-boot-starter-webmvc-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter\4.2.0\spring-boot-starter-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-logging\4.2.0\spring-boot-starter-logging-4.2.0.jar;C:\Users\PC\.m2\repository\ch\qos\logback\logback-classic\1.6.6\logback-classic-1.6.6.jar;C:\Users\PC\.m2\repository\ch\qos\logback\logback-core\1.6.6\logback-core-1.6.6.jar;C:\Users\PC\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.26.1\log4j-to-slf4j-2.26.1.jar;C:\Users\PC\.m2\repository\org\apache\logging\log4j\log4j-api\2.26.1\log4j-api-2.26.1.jar;C:\Users\PC\.m2\repository\org\slf4j\jul-to-slf4j\2.0.20\jul-to-slf4j-2.0.20.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\4.2.0\spring-boot-autoconfigure-4.2.0.jar;C:\Users\PC\.m2\repository\jakarta\annotation\jakarta.annotation-api\3.0.0\jakarta.annotation-api-3.0.0.jar;C:\Users\PC\.m2\repository\org\yaml\snakeyaml\2.7\snakeyaml-2.7.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-jackson\4.2.0\spring-boot-starter-jackson-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-jackson\4.2.0\spring-boot-jackson-4.2.0.jar;C:\Users\PC\.m2\repository\tools\jackson\core\jackson-databind\3.1.10\jackson-databind-3.1.10.jar;C:\Users\PC\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.21\jackson-annotations-2.21.jar;C:\Users\PC\.m2\repository\tools\jackson\core\jackson-core\3.1.10\jackson-core-3.1.10.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\4.2.0\spring-boot-starter-tomcat-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat-runtime\4.2.0\spring-boot-starter-tomcat-runtime-4.2.0.jar;C:\Users\PC\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\11.0.30\tomcat-embed-core-11.0.30.jar;C:\Users\PC\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\11.0.30\tomcat-embed-el-11.0.30.jar;C:\Users\PC\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\11.0.30\tomcat-embed-websocket-11.0.30.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-tomcat\4.2.0\spring-boot-tomcat-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-http-converter\4.2.0\spring-boot-http-converter-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot\4.2.0\spring-boot-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-context\7.1.0\spring-context-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-web\7.1.0\spring-web-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-beans\7.1.0\spring-beans-7.1.0.jar;C:\Users\PC\.m2\repository\io\micrometer\micrometer-observation\1.18.0\micrometer-observation-1.18.0.jar;C:\Users\PC\.m2\repository\io\micrometer\micrometer-commons\1.18.0\micrometer-commons-1.18.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-webmvc\4.2.0\spring-boot-webmvc-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-servlet\4.2.0\spring-boot-servlet-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-webmvc\7.1.0\spring-webmvc-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-aop\7.1.0\spring-aop-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\spring-expression\7.1.0\spring-expression-7.1.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-webmvc-test\4.2.0\spring-boot-starter-webmvc-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-jackson-test\4.2.0\spring-boot-starter-jackson-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-webmvc-test\4.2.0\spring-boot-webmvc-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-web-server\4.2.0\spring-boot-web-server-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-resttestclient\4.2.0\spring-boot-resttestclient-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-starter-test\4.2.0\spring-boot-starter-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-test\4.2.0\spring-boot-test-4.2.0.jar;C:\Users\PC\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\4.2.0\spring-boot-test-autoconfigure-4.2.0.jar;C:\Users\PC\.m2\repository\com\jayway\jsonpath\json-path\3.0.0\json-path-3.0.0.jar;C:\Users\PC\.m2\repository\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar;C:\Users\PC\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.5\jakarta.xml.bind-api-4.0.5.jar;C:\Users\PC\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.4\jakarta.activation-api-2.1.4.jar;C:\Users\PC\.m2\repository\net\minidev\json-smart\2.6.1\json-smart-2.6.1.jar;C:\Users\PC\.m2\repository\net\minidev\accessors-smart\2.6.1\accessors-smart-2.6.1.jar;C:\Users\PC\.m2\repository\org\ow2\asm\asm\9.11.1\asm-9.11.1.jar;C:\Users\PC\.m2\repository\org\assertj\assertj-core\3.27.7\assertj-core-3.27.7.jar;C:\Users\PC\.m2\repository\net\bytebuddy\byte-buddy\1.18.17\byte-buddy-1.18.17.jar;C:\Users\PC\.m2\repository\org\awaitility\awaitility\4.3.0\awaitility-4.3.0.jar;C:\Users\PC\.m2\repository\org\hamcrest\hamcrest\3.0\hamcrest-3.0.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter\6.1.3\junit-jupiter-6.1.3.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter-api\6.1.3\junit-jupiter-api-6.1.3.jar;C:\Users\PC\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\PC\.m2\repository\org\junit\platform\junit-platform-commons\6.1.3\junit-platform-commons-6.1.3.jar;C:\Users\PC\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter-params\6.1.3\junit-jupiter-params-6.1.3.jar;C:\Users\PC\.m2\repository\org\junit\jupiter\junit-jupiter-engine\6.1.3\junit-jupiter-engine-6.1.3.jar;C:\Users\PC\.m2\repository\org\junit\platform\junit-platform-engine\6.1.3\junit-platform-engine-6.1.3.jar;C:\Users\PC\.m2\repository\org\mockito\mockito-core\5.24.0\mockito-core-5.24.0.jar;C:\Users\PC\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar;C:\Users\PC\.m2\repository\org\objenesis\objenesis\3.6\objenesis-3.6.jar;C:\Users\PC\.m2\repository\org\mockito\mockito-junit-jupiter\5.24.0\mockito-junit-jupiter-5.24.0.jar;C:\Users\PC\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\PC\.m2\repository\org\springframework\spring-core\7.1.0\spring-core-7.1.0.jar;C:\Users\PC\.m2\repository\commons-logging\commons-logging\1.4.0\commons-logging-1.4.0.jar;C:\Users\PC\.m2\repository\org\jspecify\jspecify\1.0.1\jspecify-1.0.1.jar;C:\Users\PC\.m2\repository\org\springframework\spring-test\7.1.0\spring-test-7.1.0.jar;C:\Users\PC\.m2\repository\org\xmlunit\xmlunit-core\2.14.0\xmlunit-core-2.14.0.jar;C:\Users\PC\.m2\repository\org\json\json\20240303\json-20240303.jar"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\PC"/>
+    <property name="user.language" value="fr"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-01-21"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-23"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\CodingProjects\bibilotheque-api"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="C:\Users\PC\AppData\Local\Temp\surefire3054343961947193649\surefirebooter-20261226004607864_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="23.0.2+7-58"/>
+    <property name="user.name" value="PC"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\PC\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\PC\AppData\Local\Temp\"/>
+    <property name="java.version" value="23.0.2"/>
+    <property name="user.dir" value="D:\CodingProjects\bibilotheque-api"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="27076"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="CONSOLE_LOG_CHARSET" value="windows-1252"/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-23\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files\Java\jdk-23\bin;C:\Program Files\Microsoft\jdk-25.0.5.103-hotspot\bin;C:\Python314\Scripts\;C:\Python314\;C:\Program Files\Common Files\Oracle\Java\javapath;C:\oraclexe\app\oracle\product\11.2.0\server\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\ProgramData\ComposerSetup\bin;C:\Program Files\Git\cmd;C:\ProgramData\chocolatey\bin;C:\Program Files\WSL\;C:\Program Files\nodejs\;C:\Program Files\Docker\Docker\resources\bin;C:\Users\PC\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\PC\AppData\Local\Programs\Python\Python312\;C:\Users\PC\AppData\Local\Microsoft\WindowsApps;C:\Users\PC\AppData\Local\Programs\Microsoft VS Code\bin;C:\wamp64\bin\php\php8.3.6;C:\Users\PC\AppData\Roaming\Composer\vendor\bin;C:\Users\PC\AppData\Local\Programs\MiKTeX\miktex\bin\x64\;C:\Users\PC\AppData\Local\Programs\Ollama;C:\Users\PC\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\msys64\ucrt64\bin;C:\Users\PC\AppData\Local\Microsoft\WinGet\Packages\Kitware.CMake_Microsoft.Winget.Source_8wekyb3d8bbwe\cmake-4.4.4-windows-x86_64\bin;C:\Users\PC\AppData\Roaming\npm;C:\Users\PC\AppData\Local\Microsoft\WinGet\Packages\DuckDB.cli_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\Users\PC\AppData\Local\duckdb\cli\2.0.1;C:\Users\PC\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin;;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="23.0.2+7-58"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="67.0"/>
+  </properties>
+  <testcase name="doitRetourner409QuandLivreIndisponible" classname="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="1.918">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-26T00:46:14.650+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Starting BibliothequeApiTest using Java 23.0.2 with PID 27076 (started by PC in D:\CodingProjects\bibilotheque-api)
+2026-12-26T00:46:14.659+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T00:46:17.321+01:00  INFO 27076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T00:46:17.326+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T00:46:17.334+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-26T00:46:17.408+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Started BibliothequeApiTest in 3.38 seconds (process running for 9.201)
+]]></system-out>
+    <system-err><![CDATA[Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\PC\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+]]></system-err>
+  </testcase>
+  <testcase name="doitRetourner400QuandTitreLivreVide" classname="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="0.053">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-26T00:46:19.438+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Starting BibliothequeApiTest using Java 23.0.2 with PID 27076 (started by PC in D:\CodingProjects\bibilotheque-api)
+2026-12-26T00:46:19.439+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T00:46:20.152+01:00  INFO 27076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T00:46:20.154+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T00:46:20.158+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-26T00:46:20.190+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Started BibliothequeApiTest in 0.818 seconds (process running for 11.983)
+]]></system-out>
+  </testcase>
+  <testcase name="doitRetourner404QuandLivreIntrouvable" classname="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="0.026">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-26T00:46:20.333+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Starting BibliothequeApiTest using Java 23.0.2 with PID 27076 (started by PC in D:\CodingProjects\bibilotheque-api)
+2026-12-26T00:46:20.335+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T00:46:20.768+01:00  INFO 27076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T00:46:20.770+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T00:46:20.774+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-26T00:46:20.790+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Started BibliothequeApiTest in 0.512 seconds (process running for 12.582)
+]]></system-out>
+  </testcase>
+  <testcase name="doitRetourner200Puis409LorsDunDoubleRetour" classname="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="0.074">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-26T00:46:20.890+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Starting BibliothequeApiTest using Java 23.0.2 with PID 27076 (started by PC in D:\CodingProjects\bibilotheque-api)
+2026-12-26T00:46:20.892+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T00:46:21.372+01:00  INFO 27076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T00:46:21.374+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T00:46:21.379+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-26T00:46:21.398+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Started BibliothequeApiTest in 0.567 seconds (process running for 13.191)
+]]></system-out>
+  </testcase>
+  <testcase name="doitCreerLivreEtRetourner201" classname="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="0.036">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-26T00:46:21.538+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Starting BibliothequeApiTest using Java 23.0.2 with PID 27076 (started by PC in D:\CodingProjects\bibilotheque-api)
+2026-12-26T00:46:21.539+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T00:46:22.190+01:00  INFO 27076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T00:46:22.193+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T00:46:22.196+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-26T00:46:22.219+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Started BibliothequeApiTest in 0.736 seconds (process running for 14.011)
+]]></system-out>
+  </testcase>
+  <testcase name="doitCreerEmpruntEtDecrementerDisponibilite" classname="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="0.054">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-26T00:46:22.364+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Starting BibliothequeApiTest using Java 23.0.2 with PID 27076 (started by PC in D:\CodingProjects\bibilotheque-api)
+2026-12-26T00:46:22.365+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T00:46:22.829+01:00  INFO 27076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T00:46:22.832+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T00:46:22.836+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-26T00:46:22.853+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Started BibliothequeApiTest in 0.589 seconds (process running for 14.646)
+]]></system-out>
+  </testcase>
+  <testcase name="doitRetourner409QuandDoublonIsbn" classname="com.monprojet.bibliotheque.web.BibliothequeApiTest" time="0.037">
+    <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-26T00:46:22.967+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Starting BibliothequeApiTest using Java 23.0.2 with PID 27076 (started by PC in D:\CodingProjects\bibilotheque-api)
+2026-12-26T00:46:22.968+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : No active profile set, falling back to 1 default profile: "default"
+2026-12-26T00:46:23.617+01:00  INFO 27076 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-26T00:46:23.619+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-26T00:46:23.626+01:00  INFO 27076 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-26T00:46:23.643+01:00  INFO 27076 --- [           main] c.m.b.web.BibliothequeApiTest            : Started BibliothequeApiTest in 0.723 seconds (process running for 15.436)
+]]></system-out>
+  </testcase>
+</testsuite>
