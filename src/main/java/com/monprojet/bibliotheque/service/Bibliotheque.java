@@ -7,11 +7,13 @@ import com.monprojet.bibliotheque.domaine.Membre;
 import com.monprojet.bibliotheque.domaine.ReglesBibliotheque;
 import com.monprojet.bibliotheque.exception.*;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@Transactional
 public class Bibliotheque {
     private final Depot<Livre> depotLivres;
     private final Depot<Membre> depotMembres;
