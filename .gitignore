@@ -6,6 +6,7 @@ out/
 .target/
 .idea/
 *.iml
+data/
 
 ### Eclipse ###
 .apt_generated

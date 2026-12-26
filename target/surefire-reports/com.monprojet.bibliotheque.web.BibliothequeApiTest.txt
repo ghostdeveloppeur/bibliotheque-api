@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: com.monprojet.bibliotheque.web.BibliothequeApiTest
--------------------------------------------------------------------------------
-Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.86 s -- in com.monprojet.bibliotheque.web.BibliothequeApiTest

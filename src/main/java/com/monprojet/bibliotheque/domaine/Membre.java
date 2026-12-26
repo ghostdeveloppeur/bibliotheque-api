@@ -1,5 +1,11 @@
 package com.monprojet.bibliotheque.domaine;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Objects;
@@ -10,12 +16,22 @@ import java.util.Objects;
  * La classe reste volontairement simple : le nombre d'emprunts en cours d'un membre n'est PAS stocké ici.
  * Il se calcule à partir des emprunts (voir Bibliotheque), pour qu'il ne puisse jamais être faux.
  */
+@Entity
+@Table(name = "membres")
 public class Membre implements AvecIdentifiant {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
     private String nom;
-    private final String email;
-    private final LocalDate dateInscription;
+    @Column(nullable = false, unique = true)
+    private String email;
+    @Column(name = "date_inscription", nullable = false)
+    private LocalDate dateInscription;
+
+    protected Membre() {
+    }
 
     public Membre(String nom, String email, LocalDate dateInscription) {
         this.nom = Verifications.exigerNonVide(nom, "nom");

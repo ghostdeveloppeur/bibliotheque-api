@@ -1,16 +1,38 @@
 package com.monprojet.bibliotheque.domaine;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import com.monprojet.bibliotheque.exception.EmpruntDejaRenduException;
 
+@Entity
+@Table(name = "emprunts")
 public class Emprunt implements AvecIdentifiant {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    final private Livre livre;
-    final private Membre membre;
-    private final LocalDate dateEmprunt;
-    private final LocalDate dateRetourPrevue;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "livre_id", nullable = false)
+    private Livre livre;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "membre_id", nullable = false)
+    private Membre membre;
+    @Column(name = "date_emprunt", nullable = false)
+    private LocalDate dateEmprunt;
+    @Column(name = "date_retour_prevue", nullable = false)
+    private LocalDate dateRetourPrevue;
+    @Column(name = "date_retour_effective")
     private LocalDate dateRetourEffective = null;
+
+    protected Emprunt() {
+    }
 
     public Emprunt(Livre livre, Membre membre, LocalDate dateEmprunt) {
         this.livre = Verifications.exigerPresent(livre,"livre");

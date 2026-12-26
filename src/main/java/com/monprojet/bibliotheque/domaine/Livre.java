@@ -1,16 +1,35 @@
 package com.monprojet.bibliotheque.domaine;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import java.util.Objects;
 import com.monprojet.bibliotheque.exception.LivreIndisponibleException;
 
+@Entity
+@Table(name = "livres")
 public class Livre implements AvecIdentifiant {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @Column(nullable = false)
     private String titre;
+    @Column(nullable = false)
     private String auteur;
-    private final String isbn;
-    private final int exemplairesTotal;
+    @Column(nullable = false, unique = true)
+    private String isbn;
+    @Column(name = "exemplaires_total", nullable = false)
+    private int exemplairesTotal;
+    @Column(name = "exemplaires_disponibles", nullable = false)
     private int exemplairesDisponibles;
+    @Column(name = "couverture_url")
     private String couvertureUrl;
+
+    protected Livre() {
+    }
 
     public Livre(String titre, String auteur, String isbn, int exemplairesTotal) {
         this.titre = Verifications.exigerNonVide(titre, "titre");
