@@ -7,8 +7,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -16,6 +18,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest(classes = BibliothequeApplication.class)
 @AutoConfigureMockMvc
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+@TestPropertySource(properties = {
+        "spring.datasource.url=jdbc:h2:mem:bibliotheque-api-test;DB_CLOSE_DELAY=-1",
+        "spring.jpa.hibernate.ddl-auto=create-drop"
+})
 public class BibliothequeApiTest {
 
     @Autowired
@@ -67,7 +73,68 @@ public class BibliothequeApiTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(livreInvalideJson))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.statut").value(400));
+                .andExpect(jsonPath("$.statut").value(400))
+                .andExpect(jsonPath("$.message", containsString("titre")));
+    }
+
+    @Test
+    void doitRetourner400QuandExemplairesEstZero() throws Exception {
+        mockMvc.perform(post("/livres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "isbn": "978-2070360024",
+                                    "titre": "L'Étranger",
+                                    "auteur": "Albert Camus",
+                                    "exemplaires": 0
+                                }
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void doitRetourner400QuandEmailNeContientPasArobase() throws Exception {
+        mockMvc.perform(post("/membres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "nom": "Alice",
+                                    "email": "alice.example.test"
+                                }
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void doitRetourner400QuandIdMembreEstAbsent() throws Exception {
+        mockMvc.perform(post("/emprunts")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                    "idLivre": 1
+                                }
+                                """))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void doitRetourner409QuandEmailEstDejaUtilise() throws Exception {
+        String membreJson = """
+                {
+                    "nom": "Alice",
+                    "email": "alice@example.test"
+                }
+                """;
+
+        mockMvc.perform(post("/membres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(membreJson))
+                .andExpect(status().isCreated());
+
+        mockMvc.perform(post("/membres")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(membreJson))
+                .andExpect(status().isConflict());
     }
 
     // 4. Doublon -> 409 sur le second POST avec le même ISBN

@@ -5,6 +5,7 @@ import com.monprojet.bibliotheque.domaine.Livre;
 import com.monprojet.bibliotheque.domaine.Membre;
 import com.monprojet.bibliotheque.service.Bibliotheque;
 import com.monprojet.bibliotheque.web.dto.*;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -36,7 +37,7 @@ public class MembreController {
     }
 
     @PostMapping
-    public ResponseEntity<MembreResponse> ajouterLivre(@RequestBody MembreRequest request) {
+    public ResponseEntity<MembreResponse> ajouterLivre(@Valid @RequestBody MembreRequest request) {
         Membre membreCree = bibliotheque.inscrireMembre(request.nom(), request.email());
         MembreResponse response = MembreResponse.de(membreCree);
 

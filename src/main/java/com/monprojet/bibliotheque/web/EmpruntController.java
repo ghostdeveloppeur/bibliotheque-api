@@ -4,6 +4,7 @@ import com.monprojet.bibliotheque.domaine.Emprunt;
 import com.monprojet.bibliotheque.service.Bibliotheque;
 import com.monprojet.bibliotheque.web.dto.EmpruntRequest;
 import com.monprojet.bibliotheque.web.dto.EmpruntResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -31,7 +32,7 @@ public class EmpruntController {
     }
 
     @PostMapping
-    public ResponseEntity<EmpruntResponse> creerEmprunt(@RequestBody EmpruntRequest request) {
+    public ResponseEntity<EmpruntResponse> creerEmprunt(@Valid @RequestBody EmpruntRequest request) {
         LocalDate aujourdhui = LocalDate.now();
         Emprunt emprunt = bibliotheque.emprunter(
                 request.idMembre(),

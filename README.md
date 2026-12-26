@@ -40,6 +40,18 @@ L'application démarre sur `http://localhost:8080`.
 | `/emprunts` | POST | `201`, `400`, `404`, `409` |
 | `/emprunts/{id}/retour` | POST | `200`, `404`, `409` |
 
+## Base de données
+
+L'application utilise H2 avec une base fichier stockée dans `data/bibliotheque.mv.db`. Le dossier `data/` est ignoré par Git pour ne pas versionner les données locales.
+
+La configuration se trouve dans `src/main/resources/application.properties` :
+
+- `spring.datasource.url=jdbc:h2:file:./data/bibliotheque;DB_CLOSE_ON_EXIT=FALSE` ouvre la base fichier ;
+- `spring.jpa.hibernate.ddl-auto=update` crée ou met à jour les tables au démarrage ;
+- `spring.jpa.show-sql=true` affiche les instructions SQL générées par Hibernate.
+
+Les tests utilisent une base H2 en mémoire, séparée de la base fichier de l'application. Ils sont donc isolés et ne modifient pas `data/`.
+
 ## Organisation du code
 
 | Package | Rôle |
