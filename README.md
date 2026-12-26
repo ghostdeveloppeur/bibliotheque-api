@@ -2,7 +2,7 @@
 
 Projet fil rouge du plan de formation avant le stage : gestion d'une bibliothèque (livres, membres, emprunts).
 
-**État actuel : socle Spring Boot 4.2.1 en place, avec la logique métier, les dépôts en mémoire et les contrôleurs REST.** La suite arrive phase par phase : base de données, front, CI/CD, Docker, Kubernetes, Kafka.
+**Phase 3 terminée : la logique métier est désormais reliée à une base H2 via Spring Data JPA, avec validation des requêtes REST et tests de persistance.** La suite arrive phase par phase : front, CI/CD, Docker, Kubernetes, Kafka.
 
 ## Prérequis
 
@@ -11,7 +11,7 @@ Projet fil rouge du plan de formation avant le stage : gestion d'une bibliothèq
 ## Lancer
 
 ```bash
-./mvnw test                   # lance les 47 tests JUnit
+./mvnw test                   # lance les 63 tests JUnit
 ./mvnw compile                # compile le projet
 ./mvnw spring-boot:run        # démarre le contexte Spring Boot
 java -cp target/classes Demonstration   # joue le scénario console
@@ -22,7 +22,7 @@ Pour voir la logique métier en action sans l'API, lancez `Demonstration` après
 ## Lancer l'API
 
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 L'application démarre sur `http://localhost:8080`.
@@ -59,8 +59,10 @@ Les tests utilisent une base H2 en mémoire, séparée de la base fichier de l'a
 | `domaine` | Livre, Membre, Emprunt, et `ReglesBibliotheque` (les constantes métier) |
 | `exception` | Les erreurs métier, toutes filles de `BibliothequeException` |
 | `depot` | L'interface `Depot<T>` et son implémentation en mémoire |
+| `depot.jpa` | Repositories Spring Data JPA et adaptateur `DepotJpa<T>` |
 | `service` | `Bibliotheque` : applique les règles métier |
-| `configuration` | Déclare les trois dépôts en mémoire comme beans Spring |
+| `configuration` | Déclare les trois dépôts JPA comme beans Spring |
+| `web` | Contrôleurs REST, DTO de requête avec validation et gestionnaire d'erreurs |
 | Racine `com.monprojet.bibliotheque` | Point d'entrée `BibliothequeApplication` |
 
 ## Règles métier et où elles sont garanties
@@ -85,5 +87,7 @@ Les tests utilisent une base H2 en mémoire, séparée de la base fichier de l'a
 - **La date du jour est passée en paramètre** (`estEnRetard`, `emprunter`, `rendre`) : on peut tester un retard sans attendre 15 jours.
 - **Vérifier d'abord, modifier ensuite** dans `emprunter` : une erreur ne laisse jamais une opération à moitié faite.
 - **Exceptions non vérifiées** avec une classe mère commune : l'API REST pourra les traduire en codes HTTP à un seul endroit.
-- **Interface `Depot<T>`** : la logique métier ne dépend pas du stockage ; Spring Data JPA remplacera l'implémentation en mémoire.
-- **Beans Spring pour les dépôts** : `ConfigurationDepots` fournit les dépôts en mémoire au service `Bibliotheque`.
+- **Interface `Depot<T>`** : la logique métier ne dépend pas du stockage ; `DepotJpa<T>` adapte Spring Data JPA à cette interface.
+- **Deux modes de stockage** : l'application utilise les repositories JPA, tandis que `DepotEnMemoire` reste disponible pour tester la logique métier sans base.
+- **Beans Spring pour les dépôts** : `ConfigurationDepots` fournit les dépôts JPA au service `Bibliotheque`.
+- **Validation à la frontière HTTP** : les DTO de requête utilisent Jakarta Validation et les contrôleurs déclenchent la validation avec `@Valid`.
